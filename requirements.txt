@@ -2,7 +2,7 @@ asgiref==3.12.1
 Django==5.2.16
 django-prometheus==2.4.1
 django-tinymce==4.1.0
-gunicorn==23.0.0
+gunicorn==26.0.0
 packaging==26.2
 pillow==12.3.0
 prometheus_client==0.23.1
