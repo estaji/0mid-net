@@ -40,7 +40,7 @@ services:
           memory: 1G
 
   nginx:
-    image: nginx:stable-alpine3.23
+    image: nginx:1.30.7-alpine3.24
     container_name: nginx-proxy
     restart: unless-stopped
     ports:
