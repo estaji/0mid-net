@@ -65,8 +65,8 @@ networks:
        - subnet: 192.168.100.0/24
 
 # After docker compose up:
-# docker compose exec website python manage.py migrate --settings=config.settings.production
-# sudo chown -R 1010:1010 /var/www/web_static
-# sudo chown -R 1010:1010 /var/www/web_media
-# docker compose exec website python manage.py collectstatic --settings=config.settings.production
-# docker compose exec website python manage.py createsuperuser --settings=config.settings.production
+# docker compose exec website python manage.py migrate --settings=config.settings.prod
+# sudo chown -R 1010:1010  website/website_files/web_static
+# sudo chown -R 1010:1010  website/website_files/web_media
+# docker compose exec website python manage.py collectstatic --settings=config.settings.prod
+# docker compose exec website python manage.py createsuperuser --settings=config.settings.prod

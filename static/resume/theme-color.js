@@ -1,44 +1,32 @@
-function calculateSettingAsThemeString({ localStorageTheme, systemSettingDark }) {
-    if (localStorageTheme !== null) {
-      return localStorageTheme;
+(function () {
+  const themeToggle = document.querySelector("[data-theme-toggle]");
+  const themeIcon = document.getElementById("icon-sun-moon");
+  const root = document.documentElement;
+
+  function applyTheme(theme) {
+    root.dataset.bsTheme = theme;
+
+    if (themeIcon) {
+      themeIcon.className = theme === "dark" ? "bi bi-sun-fill" : "bi bi-moon-fill";
     }
-  
-    if (systemSettingDark.matches) {
-      return "dark";
+
+    if (themeToggle) {
+      themeToggle.setAttribute(
+        "aria-label",
+        theme === "dark" ? "Switch to light theme" : "Switch to dark theme"
+      );
+      themeToggle.setAttribute("title", theme === "dark" ? "Switch to light theme" : "Switch to dark theme");
     }
-  
-    return "light";
-  }
-  
-  const localStorageTheme = localStorage.getItem("theme");
-  const systemSettingDark = window.matchMedia("(prefers-color-scheme: dark)");
-  
-  let currentThemeSetting = calculateSettingAsThemeString({ localStorageTheme, systemSettingDark });
-
-// target the button using the data attribute we added earlier
-const button = document.querySelector("[data-theme-toggle]");
-
-button.addEventListener("click", () => {
-  const newTheme = currentThemeSetting === "dark" ? "light" : "dark";
-
-  // update the button text
-  const newCta = newTheme === "dark" ? "Change to light theme" : "Change to dark theme";
-
-  // toggle icon
-  if (newTheme === "dark") {
-    toggleicon = "bi bi-sun-fill"
-  } else {
-    toggleicon = "bi bi-moon-fill"
   }
 
-  document.getElementById("icon-sun-moon").setAttribute("class", toggleicon);
+  applyTheme(root.dataset.bsTheme);
 
-  // update theme attribute on HTML to switch theme in CSS
-  document.querySelector("html").setAttribute("data-bs-theme", newTheme);
-
-  // update in local storage
-  localStorage.setItem("theme", newTheme);
-
-  // update the currentThemeSetting in memory
-  currentThemeSetting = newTheme;
-});
+  if (themeToggle) {
+    themeToggle.addEventListener("click", function () {
+      const newTheme = root.dataset.bsTheme === "dark" ? "light" : "dark";
+      const secureAttribute = window.location.protocol === "https:" ? "; Secure" : "";
+      document.cookie = `site_theme=${newTheme}; Max-Age=31536000; Path=/; SameSite=Lax${secureAttribute}`;
+      applyTheme(newTheme);
+    });
+  }
+})();
