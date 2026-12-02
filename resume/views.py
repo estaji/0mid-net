@@ -3,6 +3,7 @@ from resume.models import (
     Jumbotron,
     TechSkill,
     Job,
+    Project,
     Education,
     Recommendation,
     Language,
@@ -22,6 +23,7 @@ class ResumeView(ListView):
         context["jumbotron"] = Jumbotron.objects.first()
         context["tech_skills"] = TechSkill.objects.first()
         context["jobs"] = Job.objects.all()
+        context["projects"] = Project.objects.all()
         context["educations"] = Education.objects.all()
         context["recommendations"] = Recommendation.objects.all()
         context["languages"] = Language.objects.all()

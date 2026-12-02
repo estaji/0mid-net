@@ -1,3 +1,4 @@
+from django.core.exceptions import ValidationError
 from django.db import models
 from django.db.models import F
 from tinymce.models import HTMLField
@@ -56,6 +57,37 @@ class Job(models.Model):
 
     class Meta:
         ordering = [F("end").desc(nulls_first=True)]
+
+    def short_start(self):
+        return month_year_start(self.start)
+
+    def modified_end(self):
+        return month_year_end(self.end)
+
+
+class Project(models.Model):
+    title = models.CharField(max_length=150)
+    description = models.TextField(blank=True)
+    organization = models.CharField(max_length=150, blank=True)
+    skills = models.CharField(
+        max_length=255,
+        blank=True,
+        help_text="List the skills or technologies used, separated by commas.",
+    )
+    start = models.DateField(blank=True, null=True, verbose_name="Start Date")
+    end = models.DateField(blank=True, null=True, verbose_name="End Date")
+    url = models.URLField(max_length=500, blank=True, verbose_name="Project URL")
+
+    class Meta:
+        ordering = [F("start").desc(nulls_last=True), "title", "pk"]
+
+    def __str__(self):
+        return self.title
+
+    def clean(self):
+        super().clean()
+        if self.start and self.end and self.end < self.start:
+            raise ValidationError({"end": "End date must be on or after the start date."})
 
     def short_start(self):
         return month_year_start(self.start)

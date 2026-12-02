@@ -9,6 +9,7 @@ from resume.models import (
     Job,
     Jumbotron,
     Language,
+    Project,
     Configuration,
     SocialAccount,
     TechSkill,
@@ -99,3 +100,36 @@ class ResumeListViewTest(TestCase):
         response = self.client.get(reverse("resume"))
 
         self.assertContains(response, "SysOps Engineer")
+
+    def test_projects_section_is_hidden_without_projects(self):
+        response = self.client.get(reverse("resume"))
+
+        self.assertNotContains(response, 'id="projects"')
+
+    def test_projects_section_displays_recent_and_undated_projects(self):
+        Project.objects.create(title="Undated project")
+        Project.objects.create(
+            title="Deployment automation",
+            organization="Example team",
+            description="Automates deployment checks.",
+            start=date(2024, 3, 1),
+            skills="Python, Docker",
+            url="https://example.com/deploy",
+        )
+
+        response = self.client.get(reverse("resume"))
+
+        self.assertContains(response, 'id="projects"')
+        self.assertContains(response, "March 2024 – Present")
+        self.assertContains(response, "Example team")
+        self.assertNotContains(response, "Associated with Example team")
+        self.assertContains(response, "Automates deployment checks.")
+        self.assertNotContains(response, "Python, Docker")
+        self.assertContains(
+            response, 'href="https://example.com/deploy" target="_blank" rel="noopener"'
+        )
+        self.assertContains(response, "Undated project")
+        self.assertEqual(
+            [project.title for project in response.context["projects"]],
+            ["Deployment automation", "Undated project"],
+        )
