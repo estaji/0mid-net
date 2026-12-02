@@ -4,6 +4,7 @@ from resume.models import (
     Jumbotron,
     TechSkill,
     Job,
+    Project,
     Education,
     Recommendation,
     Language,
@@ -21,6 +22,12 @@ class JobAdmin(admin.ModelAdmin):
         "start",
         "end",
     )
+
+
+@admin.register(Project)
+class ProjectAdmin(admin.ModelAdmin):
+    list_display = ("title", "organization", "start", "end")
+    search_fields = ("title", "organization", "skills")
 
 
 class EducationAdmin(admin.ModelAdmin):

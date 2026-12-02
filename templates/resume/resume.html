@@ -137,6 +137,34 @@
         {% endfor %}
     </div>
     </br>
+    {% if projects %}
+        <section class="card mb-4" id="projects" aria-labelledby="projects-heading">
+            <h2 class="card-header" id="projects-heading">Projects</h2>
+            {% for project in projects %}
+                <article class="card-body{% if not forloop.first %} border-top{% endif %}">
+                    <div class="d-flex flex-wrap justify-content-between align-items-baseline column-gap-3">
+                        <h3 class="card-title h5 mb-1">{{ project.title }}</h3>
+                        {% if project.start %}
+                            <p class="text-muted mb-1">{{ project.short_start }} – {{ project.modified_end }}</p>
+                        {% elif project.end %}
+                            <p class="text-muted mb-1">{{ project.modified_end }}</p>
+                        {% endif %}
+                    </div>
+                    {% if project.organization %}
+                        <p class="text-muted mb-2">{{ project.organization }}</p>
+                    {% endif %}
+                    {% if project.description %}
+                        <div class="mt-2">{{ project.description|linebreaks }}</div>
+                    {% endif %}
+                    {% if project.url %}
+                        <a class="btn btn-outline-info btn-sm mt-3" href="{{ project.url }}" target="_blank" rel="noopener" aria-label="View project {{ project.title }} (opens in a new tab)">
+                            View project <i class="bi bi-box-arrow-up-right" aria-hidden="true"></i>
+                        </a>
+                    {% endif %}
+                </article>
+            {% endfor %}
+        </section>
+    {% endif %}
     <div class="card">
         <h2 class="card-header">Educations</h2>
         {% for item in educations %}
