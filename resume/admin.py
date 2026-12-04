@@ -27,7 +27,7 @@ class JobAdmin(admin.ModelAdmin):
 @admin.register(Project)
 class ProjectAdmin(admin.ModelAdmin):
     list_display = ("title", "organization", "start", "end")
-    search_fields = ("title", "organization", "skills")
+    search_fields = ("title", "organization")
 
 
 class EducationAdmin(admin.ModelAdmin):

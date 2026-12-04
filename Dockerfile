@@ -1,4 +1,4 @@
-FROM python:3.12-alpine AS builder
+FROM docker.arvancloud.ir/python:3.12-alpine AS builder
 
 RUN apk update \
     && apk add --no-cache \
@@ -14,7 +14,7 @@ COPY ./requirements.txt ./requirements.txt
 
 RUN pip install --no-cache-dir -r ./requirements.txt
 
-FROM python:3.12-alpine
+FROM docker.arvancloud.ir/python:3.12-alpine
 
 LABEL maintainer="Omid Estaji <estaji.work@gmail.com>"
 LABEL project="0mid.net"

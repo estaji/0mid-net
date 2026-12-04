@@ -69,11 +69,6 @@ class Project(models.Model):
     title = models.CharField(max_length=150)
     description = models.TextField(blank=True)
     organization = models.CharField(max_length=150, blank=True)
-    skills = models.CharField(
-        max_length=255,
-        blank=True,
-        help_text="List the skills or technologies used, separated by commas.",
-    )
     start = models.DateField(blank=True, null=True, verbose_name="Start Date")
     end = models.DateField(blank=True, null=True, verbose_name="End Date")
     url = models.URLField(max_length=500, blank=True, verbose_name="Project URL")

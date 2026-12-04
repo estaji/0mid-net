@@ -113,7 +113,6 @@ class ResumeListViewTest(TestCase):
             organization="Example team",
             description="Automates deployment checks.",
             start=date(2024, 3, 1),
-            skills="Python, Docker",
             url="https://example.com/deploy",
         )
 
@@ -124,10 +123,11 @@ class ResumeListViewTest(TestCase):
         self.assertContains(response, "Example team")
         self.assertNotContains(response, "Associated with Example team")
         self.assertContains(response, "Automates deployment checks.")
-        self.assertNotContains(response, "Python, Docker")
         self.assertContains(
-            response, 'href="https://example.com/deploy" target="_blank" rel="noopener"'
+            response,
+            'href="https://example.com/deploy" target="_blank" rel="noopener" aria-label="Example team (opens in a new tab)">Example team</a>',
         )
+        self.assertNotContains(response, "View project")
         self.assertContains(response, "Undated project")
         self.assertEqual(
             [project.title for project in response.context["projects"]],
